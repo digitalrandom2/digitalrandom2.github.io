@@ -1,0 +1,72 @@
+// node build.js          makes the website in docs/ (one folder for each app, relative links, no dependencies)
+// node build.js preview  makes preview.html, the same pages in one file, for a private look before going public
+const fs = require('fs'), path = require('path'), R = (...p) => path.join(__dirname, ...p);
+const apps = require('./src/apps'), one = process.argv[2] === 'preview';
+const mime = { webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const data = f => `data:${mime[f.split('.').pop()]};base64,${fs.readFileSync(R('assets', f)).toString('base64')}`;
+let up = ''; // '../' on pages inside a folder
+const link = id => one ? '#' + (id || 'home') : id ? `${up}${id}/` : up || './';
+const img = f => one ? `{{${f}}}` : `${up}assets/${f}`;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const cover = (a, x = '') => `<img src="${img(`cover-${a.id}.webp`)}" alt="" width="840" height="840"${x}>`;
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = { home: svg('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), help: svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/>'), lock: svg('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), get: svg('<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>'), l: svg('<path d="M15 5l-7 7 7 7"/>'), r: svg('<path d="M9 5l7 7-7 7"/>') };
+const state = a => a.status === 'ready' ? `${a.on} · Version ${a.version}` : `${a.on} · Coming soon`;
+const row = a => `<li class="song"><a href="${link(a.id)}">${cover(a)}<span><b>${a.name}</b><small>${a.line}</small></span><span class="tag${a.status === 'ready' ? ' y' : ''}">${a.status === 'ready' ? 'Get' : 'Soon'}</span></a></li>`;
+const ready = apps.find(a => a.status === 'ready');
+
+const home = () => `<div class="stage"><h1>Apps by Digital Random</h1>
+<div class="flow" role="group" aria-label="All apps. Use the left and right arrow keys.">${apps.map(a => `<div class="slot" data-name="${a.name}" data-line="${esc(a.line)}" data-href="${link(a.id)}" data-c="${a.color}" data-d="${a.deep}" data-state="${state(a)}"${a.status === 'ready' ? ' data-ready="1"' : ''}><div class="cd"><div class="turn"><button class="face front" aria-expanded="false" aria-label="${a.name}: turn the cover over">${cover(a)}</button>
+<div class="face back"><b>${a.name}</b><ol>${a.tracks.slice(0, 4).map(t => `<li>${t[0]}</li>`).join('')}</ol><a href="${link(a.id)}">Open ${a.name}</a></div></div><div class="ref">${cover(a)}</div></div></div>`).join('')}</div>
+<div class="cap"><div aria-live="polite"><b>${ready.name}</b><p>${ready.line}</p></div><div class="row"><button class="arr" aria-label="Previous app">${I.l}</button><a class="btn" href="${link(ready.id)}">Get ${ready.name}</a><button class="arr" aria-label="Next app">${I.r}</button></div></div></div>
+<div class="in"><section class="s lists">${['Android', 'Windows'].map(o => `<div><h2 style="padding-bottom:14px">For ${o}</h2><ul>${apps.filter(a => a.on === o).sort((a, b) => (b.status === 'ready') - (a.status === 'ready')).map(row).join('')}</ul></div>`).join('')}</section>
+<section class="s"><div class="feat"><div><h2>Pulse is ready to install</h2><p>${apps.find(a => a.id === 'pulse').about}</p><a class="btn" href="${link('pulse')}">Get Pulse</a></div>
+<div class="scene" role="img" aria-label="The Pulse screen with a fixed location in Chicago"><div class="phone" aria-hidden="true"><div class="scr"><div class="on">●&nbsp; Online</div><div class="pad"><b>Digital Random | Pulse</b><div class="k"><em>● &nbsp;Fixed mock location</em><strong>Chicago · United States</strong><i>MOCK GPS</i>41.878100, −87.629800</div><div class="pb">Refresh location</div></div></div></div></div></div></section>
+<section class="s"><h2>Before you install</h2><div class="three"><div><h3>Pulse is free</h3><p>You do not pay, and you do not need an account.</p></div><div><h3>Expect a warning</h3><p>The apps are not in Google Play or the Microsoft Store, so your device may ask if you are sure.</p></div><div><h3>Use the links on this site</h3><p>Copies from other places may have been changed. Each app page shows where its file comes from.</p></div></div></section></div>`;
+
+const app = a => { const r = a.status === 'ready'; return `<div class="in"><div class="album">${cover(a)}<div><h1>${a.name}</h1><p class="by">Digital Random</p><p class="meta">${a.on}${r ? ` · Version ${a.version} · Free` : ''}</p><p class="a">${a.about}</p>
+<div class="row">${r ? `<a class="btn" data-get href="${a.get}">${I.get}Download</a><a class="btn alt" href="${a.steps}">Full guide</a>` : '<span class="tag">Coming soon</span><span class="wait">You cannot download it yet.</span>'}</div>
+${r ? `<p class="got" role="status" hidden>Your download should start now. If your browser warns about the file, choose <b>Keep</b>. Nothing happening? Get it from <a href="${a.all}">the versions page</a>.</p>` : ''}</div></div>
+${a.warn ? `<div class="warn"><h2>${a.warn[0]}</h2><p>${a.warn[1]}</p></div>` : ''}
+<section class="s"><h2>What it does</h2><ol class="tr">${a.tracks.map(t => `<li><h3>${t[0]}</h3><p>${t[1]}</p></li>`).join('')}</ol></section>
+${a.shot ? `<section class="s"><h2>On your screen</h2><figure><img class="shot" src="${img(a.shot[0])}" alt="${esc(a.shot[1])}" width="1440" height="860"><figcaption>${a.shot[1]}. The finished version may look different.</figcaption></figure></section>` : ''}
+${a.install ? `<section class="s"><h2>Install it</h2><ol class="tr">${a.install.map(t => `<li><h3>${t[0]}</h3><p>${t[1]}</p></li>`).join('')}</ol></section>` : ''}
+<section class="s lists txt" style="max-width:none"><div><h2>What you need</h2><p>${a.needs}</p></div><div><h2>${a.note[0]}</h2><p>${a.note[1]}</p></div></section>
+${r ? `<section class="s txt"><h2>Check the file</h2><p>The SHA-256 of version ${a.version} is <code>${a.sha}</code></p><div class="links"><a href="${a.privacy}">Privacy in ${a.name}</a><a href="${a.report}">Report a problem</a><a href="${a.all}">All versions</a></div></section>` : ''}
+<section class="s"><h2>More by Digital Random</h2><div class="shelf">${apps.filter(b => b !== a).map(b => `<a href="${link(b.id)}">${cover(b)}<b>${b.name}</b><small>${b.line}</small></a>`).join('')}</div></section></div>`; };
+
+const help = () => `<div class="in txt" style="margin:0"><section class="s"><h1>Help</h1>
+<h3>Which apps can I download now?</h3><p>${apps.filter(a => a.status === 'ready').map(a => `<a href="${link(a.id)}">${a.name}</a>`).join(', ')}. The other apps get a Download button on their page when they are ready.</p>
+<h3>My phone warns me about the file</h3><p>Android warns about every app from outside Google Play. Check that you came from this site. Do not turn off your device's protection.</p>
+<h3>Android says "App not installed"</h3><p>An older copy is often the reason. Uninstall it, then open the file again.</p>
+<h3>Pulse shows the wrong place on my map</h3><p>That is what Pulse does. Press <b>Stop</b> in its notification to get your real location back.</p>
+<h3>Something else is wrong</h3><p>Write it on the <a href="${ready.report}">Pulse problem page</a>. That page is public, so leave out personal details.</p></section></div>`;
+const privacy = () => `<div class="in txt" style="margin:0"><section class="s"><h1>Privacy</h1>
+<h3>This website</h3><p>It has no ads, no cookies, no counters and no forms. It is hosted on GitHub, and GitHub sees your visit, as any website host does.</p>
+<h3>Downloads</h3><p>The files are on GitHub too, so GitHub sees when you download one.</p>
+<h3>The apps</h3><p>Each app has its own rules. Read <a href="${ready.privacy}">privacy in Pulse</a> before you install it. The other apps get a privacy page before they open.</p></section></div>`;
+
+const css = fs.readFileSync(R('src/site.css'), 'utf8'), js = fs.readFileSync(R('src/site.js'), 'utf8');
+const side = id => `<a class="skip" href="#main">Skip to the page</a><nav class="side" aria-label="Main"><a class="brand" href="${link('')}"><img src="${img('icon.png')}" alt="" width="36" height="36">Digital Random</a>
+${[['', 'Home', I.home], ['help', 'Help', I.help], ['privacy', 'Privacy', I.lock]].map(([p, n, i]) => `<a class="l" data-p="${p || 'home'}" href="${link(p)}"${p === id ? ' aria-current="page"' : ''}>${i}${n}</a>`).join('')}<h2>Apps</h2>${apps.map(a => `<a class="l" data-p="${a.id}" href="${link(a.id)}"${a.id === id ? ' aria-current="page"' : ''}>${cover(a)}${a.name}</a>`).join('')}</nav>`;
+const foot = id => { const i = apps.findIndex(a => a.id === id), a = apps[i] || ready, j = apps.indexOf(a), b = d => { const t = apps[j + d]; return `<a class="ic${t ? '' : ' off'}" href="${link((t || a).id)}" aria-label="${d < 0 ? 'Previous' : 'Next'} app">${d < 0 ? I.l : I.r}</a>`; };
+return `<footer><div class="in"><p>Made by Digital Random. These apps are not made by or connected with Google, Microsoft, Facebook, YouTube or TikTok.</p></div></footer>
+<div class="play">${b(-1)}<a class="now" href="${link(a.id)}">${cover(a)}<span><b>${a.name}</b><small>${state(a)}</small></span></a>${b(1)}</div>
+<nav class="tabs" aria-label="Pages">${[['', 'Home', I.home], ['help', 'Help', I.help], ['privacy', 'Privacy', I.lock]].map(([p, n, x]) => `<a data-p="${p || 'home'}" href="${link(p)}"${p === id ? ' aria-current="page"' : ''}>${x}${n}</a>`).join('')}</nav>`; };
+const pages = [['', 'Digital Random apps', 'Apps for Android and Windows by Digital Random. See what each one does and download the ones that are ready.', home], ...apps.map(a => [a.id, `${a.name} by Digital Random`, a.about, () => app(a)]), ['help', 'Help | Digital Random', 'Answers about installing Digital Random apps.', help], ['privacy', 'Privacy | Digital Random', 'What this website and its downloads do with your data.', privacy]];
+
+if (one) {
+  let h = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Digital Random apps</title><meta name="claude:search" content="Private preview of the Digital Random apps website. The home page has a row of app covers that flip as you swipe, like a music app, and each app has its own page with features, needs and downloads."><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css.replace(/url\((\w[\w-]*\.woff2)\)/g, (_, f) => `url(${data(f)})`)}</style></head><body>${side('')}<main id="main">${pages.map(p => `<div data-page="${p[0] || 'home'}"${p[0] ? ' hidden' : ''}>${p[3]()}</div>`).join('')}</main>${foot('')}
+<script>${js}</script><script>{const P=[...document.querySelectorAll('[data-page]')],A=${JSON.stringify(apps.map(a => ({ id: a.id, name: a.name, state: state(a) })))};
+const show=()=>{const id=location.hash.slice(1);if(id==='main')return;const p=P.find(x=>x.dataset.page===id)||P[0];P.forEach(x=>x.hidden=x!==p);document.querySelectorAll('[data-p]').forEach(a=>a.dataset.p===p.dataset.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);
+const i=A.findIndex(a=>a.id===id);if(i>=0){const n=document.querySelector('.now');n.href='#'+id;n.querySelector('img').src=p.querySelector('.album img').src;n.querySelector('b').textContent=A[i].name;n.querySelector('small').textContent=A[i].state;document.querySelectorAll('.play .ic').forEach((a,k)=>{const t=A[i+(k?1:-1)];a.classList.toggle('off',!t);if(t)a.href='#'+t.id})}};addEventListener('hashchange',show);show()}</script></body></html>`;
+  h = h.replace(/\{\{([\w.-]+)\}\}/g, (_, f) => data(f));
+  fs.writeFileSync(R('preview.html'), h); console.log('preview.html', (h.length / 1e6).toFixed(1) + ' MB');
+} else {
+  fs.rmSync(R('docs'), { recursive: true, force: true }); fs.cpSync(R('assets'), R('docs/assets'), { recursive: true });
+  fs.writeFileSync(R('docs/assets/site.css'), css); fs.writeFileSync(R('docs/assets/site.js'), js); fs.writeFileSync(R('docs/.nojekyll'), '');
+  for (const [id, title, desc, body] of pages) { up = id ? '../' : ''; const a = apps.find(x => x.id === id);
+    fs.mkdirSync(R('docs', id), { recursive: true });
+    fs.writeFileSync(R('docs', id, 'index.html'), `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>${title}</title>\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="description" content="${esc(desc)}">\n<link rel="icon" href="${up}assets/icon.png">\n<link rel="stylesheet" href="${up}assets/site.css">\n</head>\n<body>\n${side(id)}\n<main id="main"${a ? ` style="--c:${a.color}"` : ''}>${body()}</main>\n${foot(id)}\n<script src="${up}assets/site.js"></script>\n</body>\n</html>\n`); }
+  console.log('docs/', pages.length, 'pages');
+}
