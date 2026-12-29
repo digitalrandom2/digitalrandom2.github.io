@@ -14,6 +14,10 @@ srv.listen(0, async () => { const base = `http://localhost:${srv.address().port}
       for (const l of await p.$$eval('a[href]', a => a.map(x => x.href).filter(x => x.startsWith(location.origin)))) ok((await p.request.get(l)).ok(), at + ' broken link ' + l);
       if (out) await p.screenshot({ path: `${out}/${size}-${d.replace('/', '') || 'home'}.png`, fullPage: size !== 'small' });
     }
+    await p.goto(base + 'pulse/'); await p.route('https://github.com/**', r => r.fulfill({ status: 204 }));
+    for (const k of ['phone', 'emulator']) for (const i of [0, 1]) { const l = p.locator(`[data-get=${k}]`).nth(i); ok(/\.apk$/.test(await l.getAttribute('href')), size + ' ' + k + ' is no download');
+      await p.evaluate(() => { document.querySelectorAll('.got').forEach(g => g.hidden = true); scrollTo(0, 0); }); await l.click(); await p.waitForTimeout(900); ok(await p.isVisible(`#${k} .got`) && await p.locator('.got:visible').count() === 1, size + ' ' + k + ' shows the wrong steps'); }
+    if (out) await p.screenshot({ path: `${out}/${size}-got.png` });
     await p.goto(base); await p.waitForTimeout(300); const name = () => p.textContent('.cap b');
     ok(await name() === 'Pulse', size + ' does not start at Pulse');
     await p.click('.cap .arr:last-child'); await p.waitForTimeout(900); ok(await name() === 'Auto VDO', size + ' next: ' + await name());
