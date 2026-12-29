@@ -34,6 +34,6 @@ if (flow) {
   let start = slots.findIndex(s => s.dataset.ready);
   const size = new ResizeObserver(() => { if (flow.offsetParent) { go(cur < 0 ? start : cur, 'instant'); draw(); } }); size.observe(flow);
 }
-// The link itself downloads the file. This only shows what to do next.
-document.querySelectorAll('[data-get]').forEach(a => a.addEventListener('click', () => { a.closest('.album').querySelector('.got').hidden = false; }));
+// The link itself downloads the file. This only shows the matching steps.
+document.querySelectorAll('[data-get]').forEach(a => a.addEventListener('click', () => { const k = document.getElementById(a.dataset.get); k.querySelector('.got').hidden = false; setTimeout(() => k.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), 400); }));
 }
