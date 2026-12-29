@@ -35,7 +35,12 @@ main,footer{margin-left:236px}main{min-height:70vh}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .arr{width:48px;height:48px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;flex:none}.arr:hover{background:#ffffff45}.arr svg{width:22px}.arr:disabled{opacity:.35;cursor:default}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 26px;border-radius:12px;background:var(--go);color:var(--ongo);font-weight:700}.btn:hover{filter:brightness(1.12)}.btn svg{width:20px}
-.stage .btn{background:#fff;color:#101216}.btn.alt{background:light-dark(#ececef,#2c2c31);color:var(--ink)}.wait{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--soft)}
+.stage .btn{background:#fff;color:#101216}.btn.alt{background:light-dark(#ececef,#2c2c31);color:var(--ink)}.later{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--soft)}
+/* AdHub decides what a page shows, so it waits for the answer, but never longer than this */
+.wait body{visibility:hidden;animation:show 0s 3.5s forwards}@keyframes show{to{visibility:visible}}
+.can span:not([hidden])~span:not([hidden])::before{content:", "}
+.ad{margin:clamp(28px,3.4vw,44px) auto 0;max-width:640px}.ad small{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}.ad img{border-radius:10px;width:100%}
+.none{padding:12px 16px 60px;text-align:center;font-size:18px}
 /* shelves */
 section.s{padding-block:clamp(28px,3.4vw,44px) 0}section.s>h2{padding-bottom:14px}
 .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}

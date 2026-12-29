@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2
+- The website follows the Website page in AdHub: show or hide an app, turn its download on or off, and use a new file. Without an answer after 2.5 seconds it shows the pages as they were built.
+- A place for one ad near the end of the home page and of each app page. It stays empty until the owner turns ads on in AdHub. Views and clicks are not counted.
+- The privacy page describes both.
+- 953 checks passed at four screen sizes in Chromium, with made-up answers from AdHub.
+
 ## 1.1
 - Pulse has two downloads, one for a phone or tablet and one for an emulator on a PC, each with its own steps. Both are the same file, and the page says so.
 - 796 checks passed at four screen sizes in Chromium.
