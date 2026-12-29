@@ -16,7 +16,11 @@ The website at https://digitalrandom2.github.io/. The home page has a row of app
 3. Run `node tools/check.js`. It opens every page at four screen sizes and needs Playwright.
 4. Open a pull request. The site changes when it is merged into `main`.
 
-To open an app for download, set `status: 'ready'` in `src/apps.js` and fill in the same fields as Pulse.
+## Controlled from AdHub
+
+The **Website** page in AdHub, the owner's own program, shows or hides apps, downloads and ads. No change is needed here for that. Each page asks `https://adhub.digitalrandom.workers.dev/v1/site` and `follow()` in `src/site.js` applies the answer. `data-ref` marks everything that belongs to one app, and `data-when` marks what depends on its download.
+
+`src/apps.js` holds what visitors see when AdHub does not answer. A new app needs an entry there, with its AdHub app ID in `adhub`, and a line in `PAGES` in `shared/site.js` of AdHub. Files that AdHub puts online are releases of this repository. Do not delete one that a page still uses.
 
 ## Good to know
 
