@@ -1,6 +1,6 @@
 // Everything the site says about each app. adhub is the app ID in AdHub, whose Website page shows or hides the app and sets its file.
 // status, version, get, sha and privacy are what visitors see when AdHub does not answer.
-const V = '1.32', REL = 'https://github.com/digitalrandom2/pulse-download/releases/';
+const V = '1.33', REL = 'https://github.com/digitalrandom2/pulse-download/releases/';
 module.exports = [
 { id: 'media-grabber', adhub: 'media-grabber', name: 'Media Grabber', on: 'Windows', status: 'soon', color: '#1c5a74', deep: '#0a2536',
   line: 'Saves and edits videos on your PC',
@@ -20,7 +20,7 @@ module.exports = [
   about: 'Pulse gives your device a fixed test location near the city of your internet connection. It needs no account and no root on a phone or tablet.',
   needs: 'Android 6 or newer. About 2 MB.', version: V,
   get: REL + `download/v${V}/Digital-Random-Pulse-${V}.apk`, steps: 'https://digitalrandom2.github.io/pulse-download/#download', privacy: 'https://digitalrandom2.github.io/pulse-download/privacy.html', all: REL, report: 'https://github.com/digitalrandom2/pulse-download/issues',
-  sha: '85cd21b8ba4a87099fd4c64b20221ab57afe17edcd694abd6a538623c7f4a6ad',
+  sha: 'a186c8414b3e092cddd5a6105400d9e8e6431f3b1788c877ef360264243e7daf',
   tracks: [['Holds one place', 'The point stays the same until you refresh it, enter your own or stop.'], ['Stays put without internet', 'No connection means no change.'], ['Matches the time zone', 'An optional helper sets your device to the time of that city.'], ['Starts again by itself', 'It goes on after a restart, once Android has started it.'], ['Phones and PC emulators', 'Choose your device below. Each has its own steps.']],
   warn: ['Press Stop before you need your real location', 'While Pulse runs, your device can report the wrong place. Press Stop in the Pulse notification before you use maps to travel, call for a ride, or may need emergency help.'],
   // One button and one list of steps for each kind of device. Give a kind its own get when it has its own file.
@@ -30,7 +30,7 @@ module.exports = [
       tested: 'Tested on a Samsung tablet with Android 13.' },
     { id: 'emulator', button: 'Emulator on a PC', title: 'Emulator on a PC', text: 'For Android in a window on your computer, such as LDPlayer or MuMu. With Root on, Pulse is made to set itself up.',
       steps: [['Turn on Root in the emulator', 'It is in the settings of the emulator. Restart the emulator after that. Root gives an app full control, so allow it only for apps you trust.'], ['Drag the downloaded file onto the emulator', 'You can also use its Install APK button. Uninstall Pulse 1.25 or older first.'], ['Open Pulse', 'If it asks for root access, allow it. If red buttons stay, check that Root is on and restart the emulator.'], ['Wait for "Fixed mock location"', 'Your city shows, and other apps in the emulator can now receive it.']],
-      tested: 'Version 1.32 has not been tested on LDPlayer or MuMu yet.' },
+      tested: 'Version 1.33 was tested on LDPlayer 14 without Root. The setup with Root, and MuMu, have not been tested yet.' },
   ],
   same: 'Both buttons give you the same file, because Pulse is small and works out what it runs on. Only the setup is different.',
   note: ['Other apps can tell', 'Android marks the location as simulated. Some apps do not accept it, and some do not allow it in their rules. Pulse shows ads chosen by Digital Random. It counts installations and use, never your GPS position, and you can turn that off in the app.'] },
