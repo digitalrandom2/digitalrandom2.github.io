@@ -33,7 +33,7 @@ module.exports = [
       tested: 'Version 1.32 has not been tested on LDPlayer or MuMu yet.' },
   ],
   same: 'Both buttons give you the same file, because Pulse is small and works out what it runs on. Only the setup is different.',
-  note: ['Other apps can tell', 'Android marks the location as simulated. Some apps do not accept it, and some do not allow it in their rules. Pulse shows ads from Digital Random. It counts installations and use, never your GPS position, and you can turn that off in the app.'] },
+  note: ['Other apps can tell', 'Android marks the location as simulated. Some apps do not accept it, and some do not allow it in their rules. Pulse shows ads chosen by Digital Random. It counts installations and use, never your GPS position, and you can turn that off in the app.'] },
 { id: 'auto-vdo', adhub: 'auto-vdo', name: 'Auto VDO', on: 'Android', status: 'soon', color: '#a3247c', deep: '#2c0b45',
   line: 'Edits and posts videos from your phone',
   about: 'Auto VDO brings the whole job to one phone. It saves videos, edits them your way and posts videos, photos and texts to your Facebook Page at the times you choose. In English and Khmer.',
