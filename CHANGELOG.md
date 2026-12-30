@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5
+- Pulse 1.33 replaces 1.32. Its page says what was tested on LDPlayer.
+- 953 checks passed at four screen sizes in Chrome, with made-up answers from AdHub.
+
 ## 1.4
 - Pulse 1.32 replaces 1.31. Its page says that Pulse shows ads.
 - 953 checks passed at four screen sizes in Chromium, with made-up answers from AdHub.
