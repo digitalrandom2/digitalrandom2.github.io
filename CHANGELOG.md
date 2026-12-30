@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4
+- Pulse 1.32 replaces 1.31. Its page says that Pulse shows ads.
+
+
 ## 1.3
 - Pulse 1.31 replaces 1.28. Its page says that Pulse counts installations and use, and that people can turn this off.
 - 953 checks passed at four screen sizes in Chromium, with made-up answers from AdHub.
