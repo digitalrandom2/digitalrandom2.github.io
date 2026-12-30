@@ -29,3 +29,5 @@ The **Website** page in AdHub, the owner's own program, shows or hides apps, dow
 - The fonts have their own license, see `assets/OFL.txt`.
 
 See the [changelog](CHANGELOG.md).
+
+`data` in `src/apps.js` is what the privacy page says about each app. Check it against the app whenever a new version is released.
