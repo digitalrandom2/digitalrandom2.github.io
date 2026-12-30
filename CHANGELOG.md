@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7
+- Pulse 1.34 replaces 1.33. Its emulator steps say what to tap with Root on, and offer the setup file for LDPlayer 14.
+- 981 checks passed at four screen sizes in Chromium, with made-up answers from AdHub.
+
 ## 1.6
 - The privacy page has a part for every app: Media Grabber, Sweepy, Pulse, Auto VDO and FB Auto. A part goes away when its app is hidden in AdHub.
 - The page of an app without its own privacy page links to its part.

@@ -1,6 +1,6 @@
 // Everything the site says about each app. adhub is the app ID in AdHub, whose Website page shows or hides the app and sets its file.
 // status, version, get, sha and privacy are what visitors see when AdHub does not answer.
-const V = '1.33', REL = 'https://github.com/digitalrandom2/pulse-download/releases/';
+const V = '1.34', REL = 'https://github.com/digitalrandom2/pulse-download/releases/';
 module.exports = [
 { id: 'media-grabber', adhub: 'media-grabber', name: 'Media Grabber', on: 'Windows', status: 'soon', color: '#1c5a74', deep: '#0a2536',
   line: 'Saves and edits videos on your PC',
@@ -31,17 +31,18 @@ module.exports = [
   about: 'Pulse gives your device a fixed test location near the city of your internet connection. It needs no account and no root on a phone or tablet.',
   needs: 'Android 6 or newer. About 2 MB.', version: V,
   get: REL + `download/v${V}/Digital-Random-Pulse-${V}.apk`, steps: 'https://digitalrandom2.github.io/pulse-download/#download', privacy: 'https://digitalrandom2.github.io/pulse-download/privacy.html', all: REL, report: 'https://github.com/digitalrandom2/pulse-download/issues',
-  sha: 'a186c8414b3e092cddd5a6105400d9e8e6431f3b1788c877ef360264243e7daf',
+  sha: 'ab01511f18870e773d45b26c7189d88cf17cac0c9f03be1d8f98c7e9534be040',
   tracks: [['Holds one place', 'The point stays the same until you refresh it, enter your own or stop.'], ['Stays put without internet', 'No connection means no change.'], ['Matches the time zone', 'An optional helper sets your device to the time of that city.'], ['Starts again by itself', 'It goes on after a restart, once Android has started it.'], ['Phones and PC emulators', 'Choose your device below. Each has its own steps.']],
   warn: ['Press Stop before you need your real location', 'While Pulse runs, your device can report the wrong place. Press Stop in the Pulse notification before you use maps to travel, call for a ride, or may need emergency help.'],
   // One button and one list of steps for each kind of device. Give a kind its own get when it has its own file.
   kinds: [
     { id: 'phone', button: 'Phone or tablet', title: 'Phone or tablet', text: 'For a real Android device that you hold in your hand. Root is not needed.',
       steps: [['Open the downloaded file', 'If Android asks, allow your browser to install apps. Uninstall Pulse 1.25 or older first.'], ['Open Pulse and answer the questions', 'They are about notifications, location and battery.'], ['Tap each red button that is left', 'Pulse opens the right setting. For the mock location app, choose Pulse.'], ['Wait for "Fixed mock location"', 'Your city shows, and other apps can now receive it.']],
-      tested: 'Tested on a Samsung tablet with Android 13.' },
-    { id: 'emulator', button: 'Emulator on a PC', title: 'Emulator on a PC', text: 'For Android in a window on your computer, such as LDPlayer or MuMu. With Root on, Pulse is made to set itself up.',
-      steps: [['Turn on Root in the emulator', 'It is in the settings of the emulator. Restart the emulator after that. Root gives an app full control, so allow it only for apps you trust.'], ['Drag the downloaded file onto the emulator', 'You can also use its Install APK button. Uninstall Pulse 1.25 or older first.'], ['Open Pulse', 'If it asks for root access, allow it. If red buttons stay, check that Root is on and restart the emulator.'], ['Wait for "Fixed mock location"', 'Your city shows, and other apps in the emulator can now receive it.']],
-      tested: 'Version 1.33 was tested on LDPlayer 14 without Root. The setup with Root, and MuMu, have not been tested yet.' },
+      tested: 'Earlier versions were tested on a Samsung tablet with Android 13.' },
+    { id: 'emulator', button: 'Emulator on a PC', title: 'Emulator on a PC', text: 'For Android in a window on your computer, such as LDPlayer or MuMu. With Root on, Pulse sets itself up after one tap.',
+      steps: [['Turn on Root in the emulator', 'It is in the settings of the emulator. Restart the emulator after that. Root gives an app full control, so allow it only for apps you trust.'], ['Drag the downloaded file onto the emulator', 'You can also use its Install APK button. Uninstall Pulse 1.25 or older first.'], ['Open Pulse', 'When LDPlayer asks for root access, choose <b>Remember choice forever</b> and tap <b>Allow</b>. Pulse does the rest. If red buttons stay, check that Root is on and restart the emulator.'], ['Wait for "Fixed mock location"', 'Your city shows, and other apps in the emulator can now receive it.']],
+      more: ['LDPlayer 14: set up from the PC, without a tap in the emulator', `<p>Useful if you set up several emulators.</p><ol><li>In LDPlayer, open <b>Settings</b>, <b>Other settings</b>. Set <b>ADB debugging</b> to <b>Open local connection</b>, save and restart.</li><li>Download <a href="${REL}download/v${V}/ldplayer-setup.cmd">ldplayer-setup.cmd</a> and double-click it. Windows may ask before it runs the file. Run it only if you got it from this page.</li><li>Type the number of your emulator and press <b>Y</b>. Do not click in the emulator until it says Finished.</li></ol><p>The file installs Pulse, gives it the permissions it needs and turns on its time zone helper, which uses the Accessibility permission of Android. While ADB debugging is on, programs on your PC can control that emulator, so turn it off again afterwards.</p>`],
+      tested: 'The setup was tested on LDPlayer 14 with Android 14. LDPlayer 9 and MuMu have not been tested.' },
   ],
   same: 'Both buttons give you the same file, because Pulse is small and works out what it runs on. Only the setup is different.',
   note: ['Other apps can tell', 'Android marks the location as simulated. Some apps do not accept it, and some do not allow it in their rules. Pulse shows ads chosen by Digital Random. It counts installations and use, never your GPS position, and you can turn that off in the app.'],
