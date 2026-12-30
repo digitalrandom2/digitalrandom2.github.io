@@ -53,7 +53,7 @@ const follow = site => {
     if (!f) continue;
     page.querySelectorAll('[data-get]').forEach(a => { a.href = f.url; }); page.querySelectorAll('[data-version]').forEach(e => { e.textContent = f.version; });
     page.querySelector('[data-size]').textContent = f.bytes ? ' · ' + size(f.bytes) : ''; page.querySelector('[data-sha]').textContent = f.sha256 || ''; page.querySelector('[data-check]').hidden = !f.sha256;
-    const p = page.querySelector('[data-privacy]'); p.hidden = !safe(f.privacy); if (!p.hidden) p.href = f.privacy;
+    if (safe(f.privacy)) page.querySelector('[data-privacy]').href = f.privacy; // otherwise its part of the Privacy page
   }
   const apps = [...all('nav.side [data-adhub]')], play = document.querySelector('.play'), text = (tag, t, more) => Object.assign(document.createElement(tag), { textContent: t }, more);
   all('.lists > div').forEach(d => { if (d.querySelector('ul') && !d.querySelector('li')) d.remove(); });

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6
+- The privacy page has a part for every app: Media Grabber, Sweepy, Pulse, Auto VDO and FB Auto. A part goes away when its app is hidden in AdHub.
+- The page of an app without its own privacy page links to its part.
+- 977 checks passed at four screen sizes in Chromium, with made-up answers from AdHub.
+
 ## 1.5
 - Pulse 1.33 replaces 1.32. Its page says what was tested on LDPlayer.
 - 953 checks passed at four screen sizes in Chrome, with made-up answers from AdHub.
